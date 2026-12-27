@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Verification Using Finite Automata</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo">FA</span> URL<span>Verify</span></div>
+  <nav>
+    <a href="#home">Dashboard</a><a href="#simulator">FA Simulator</a>
+    <a href="#diagram">Transition Diagram</a><a href="#tests">Test Cases</a><a href="#learn">Learn FA</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div>
+      <p class="eyebrow">BCS503 · THEORY OF COMPUTATION</p>
+      <h1>URL Verification<br><span>Using Finite Automata</span></h1>
+      <p class="intro">Validate a URL and follow its state-by-state path through a visual finite-automata-inspired transition model.</p>
+      <a class="btn primary" href="#simulator">Start validating</a>
+    </div>
+    <div class="hero-card">
+      <p class="eyebrow">VALIDATION WORKFLOW</p>
+      <div class="workflow">
+        <div>URL Input</div><b>↓</b><div>Protocol Check</div><b>↓</b><div>Host Classification</div>
+        <b>↓</b><div class="success">Accept / Reject</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="simulator" class="section">
+    <div class="heading"><p class="eyebrow">INTERACTIVE DEMONSTRATION</p><h2>FA Simulator</h2><p>Enter a URL, verify it, then use Play or Next Step to animate its path.</p></div>
+    <div class="sim-grid">
+      <div class="panel">
+        <label for="urlInput">Enter URL</label>
+        <div class="input-row"><input id="urlInput" type="text" placeholder="https://domain.co.uk"><button id="verifyBtn" class="btn primary">Verify URL</button></div>
+        <div class="examples">
+          <button data-url="https://domain.co.uk">Domain example</button>
+          <button data-url="https://192.168.1.1">IPv4 example</button>
+          <button data-url="http://[2001:db8::1]">IPv6 example</button>
+          <button data-url="https://example.com:8080/path">Port + path</button>
+          <button data-url="https://example.com:70000">Invalid port</button>
+        </div>
+        <div id="result" class="result">Enter a URL and click Verify URL.</div>
+        <div class="state-head"><h3>State sequence</h3><span id="counter">0 / 0</span></div>
+        <div id="stateSequence" class="sequence">Your states will appear here.</div>
+        <div id="stateDescription" class="description">The current state explanation will appear here.</div>
+        <div class="controls">
+          <button id="playBtn" class="btn primary" disabled>▶ Play</button>
+          <button id="nextBtn" class="btn secondary" disabled>Next Step</button>
+          <button id="resetBtn" class="btn secondary" disabled>Reset Steps</button>
+          <button id="clearBtn" class="btn light">Clear</button>
+        </div>
+      </div>
+      <aside class="panel current-panel">
+        <p class="eyebrow">CURRENT EXECUTION STATE</p>
+        <div id="currentState" class="current-state">—</div>
+        <p id="currentExplanation">Run a URL to highlight its path in the transition diagram.</p>
+        <div class="progress"><div id="progressBar"></div></div>
+        <p class="small-note">The diagram highlights states and arrows that belong to the entered URL's execution path.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="diagram" class="section diagram-section">
+    <div class="heading"><p class="eyebrow">LIVE FINITE AUTOMATA VISUALIZATION</p><h2>State Transition Diagram</h2><p>Blue states/arrows show the current execution path. The bright state is the current step.</p></div>
+    <div class="diagram-toolbar">
+      <span><i class="key normal"></i> State</span>
+      <span><i class="key visited"></i> Visited state / transition</span>
+      <span><i class="key active"></i> Current state</span>
+      <span><i class="key accept"></i> Accept</span>
+      <span><i class="key reject"></i> Reject</span>
+    </div>
+    <div class="svg-scroll">
+      <svg id="transitionDiagram" viewBox="0 0 1260 850" role="img" aria-label="Interactive URL validation state transition diagram">
+        <defs>
+          <marker id="arrowDefault" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#a8b5c7"/></marker>
+          <marker id="arrowVisited" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#315caa"/></marker>
+        </defs>
+        <g id="diagramEdges"></g><g id="diagramNodes"></g>
+      </svg>
+    </div>
+    <p class="diagram-hint">Tip: Verify <b>https://domain.co.uk</b>, then click Next Step. Watch HOST_START → DOMAIN_START → DOMAIN_BODY → DOMAIN_VALID.</p>
+  </section>
+
+  <section id="tests" class="section pale">
+    <div class="heading"><p class="eyebrow">VALIDATION EXAMPLES</p><h2>Test Cases</h2><p>Run all predefined test cases to check the validator.</p></div>
+    <div class="test-toolbar"><span id="testSummary">No tests have been run yet.</span><button id="runTestsBtn" class="btn primary">Run All Tests</button></div>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>URL</th><th>Expected</th><th>Actual</th><th>Result</th></tr></thead><tbody id="testBody"><tr><td colspan="5">Click Run All Tests.</td></tr></tbody></table></div>
+  </section>
+
+  <section id="learn" class="section">
+    <div class="heading"><p class="eyebrow">THEORY CONNECTION</p><h2>Learn Finite Automata</h2></div>
+    <div class="learn-grid">
+      <article class="panel"><h3>What is a DFA?</h3><p>A Deterministic Finite Automaton reads input and changes from one state to another according to defined transitions.</p></article>
+      <article class="panel"><h3>Formal representation</h3><p class="formula">M = (Q, Σ, δ, q₀, F)</p><p>Q: states, Σ: alphabet, δ: transition function, q₀: initial state, F: accepting states.</p></article>
+      <article class="panel"><h3>Host classification</h3><p>After HOST_START, the host is checked as a domain name, IPv4 address or bracketed IPv6 address.</p></article>
+      <article class="panel"><h3>Acceptance</h3><p>A URL that passes the implemented checks reaches ACCEPT. A failed check is shown as DEAD.</p></article>
+    </div>
+    <div class="notice"><b>Implementation note:</b> This is an educational state-based visualization. URL validation is performed by JavaScript helper checks; this is not a complete formal DFA engine or a complete implementation of every URL standard.</div>
+  </section>
+</main>
+<footer><b>URL Verification Using Finite Automata</b><span>BCS503 · Theory of Computation</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
